@@ -63,7 +63,8 @@ function get_mode(vec: vector of count): count {
   local mode = 0;
   for (idx in freqs) {
     local freq = freqs[idx];
-    if (freq > max) {
+    # Deterministic tie-breaker: for equal frequency choose the smallest value.
+    if (freq > max || (freq == max && idx < mode)) {
       max = freq;
       mode = idx;
     } else if (freq == max && idx < mode) {
